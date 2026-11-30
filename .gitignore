@@ -1,0 +1,13 @@
+# Arduino build outputs
+build/
+*.o
+*.d
+*.elf
+*.hex
+*.bin
+
+# PlatformIO
+.pio/
+
+# macOS
+.DS_Store

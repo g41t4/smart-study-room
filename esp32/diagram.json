@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "author": "Saha Mkm",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": -3, "left": 137.2, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 19.2, "left": 571.24, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic1", "top": -171.3, "left": 159.1, "attrs": {} },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic2",
+      "top": 278.9,
+      "left": 208.5,
+      "rotate": 180,
+      "attrs": {}
+    },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": -44, "left": 271.02, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 37.1, "left": 95.8, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": 29.1, "left": 33, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -99.6,
+      "left": 474.2,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -99.6,
+      "left": 618.2,
+      "attrs": { "color": "limegreen" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": -99.6,
+      "left": 551,
+      "attrs": { "color": "orange" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -24,
+      "left": 479.45,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -33.6,
+      "left": 556.25,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": -24,
+      "left": 633.05,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": -43.2,
+      "left": 220.25,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r5",
+      "top": 225.6,
+      "left": 258.65,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r8",
+      "top": 51.4,
+      "left": 680.75,
+      "rotate": 270,
+      "attrs": { "value": "10000" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "ultrasonic1:TRIG", "bb1:9t.a", "green", [ "v115.2", "h-0.4" ] ],
+    [ "bb1:9t.c", "esp:5", "green", [ "v38.4", "h432" ] ],
+    [ "bb1:10t.b", "esp:18", "green", [ "v0" ] ],
+    [ "ultrasonic2:TRIG", "bb1:15b.j", "green", [ "v0" ] ],
+    [ "bb1:15b.i", "esp:19", "green", [ "v0" ] ],
+    [ "bb1:13b.h", "esp:21", "green", [ "v0" ] ],
+    [ "bb1:17t.b", "esp:22", "green", [ "v9.6", "h355.2" ] ],
+    [ "pot1:SIG", "bb1:1b.g", "green", [ "v19.2", "h28.4" ] ],
+    [ "bb1:1b.i", "esp:34", "green", [ "v0" ] ],
+    [ "dht1:SDA", "bb1:3b.j", "green", [ "v0" ] ],
+    [ "bb1:3b.h", "esp:23", "green", [ "v0" ] ],
+    [ "bb1:16t.c", "esp:3V3", "green", [ "v0" ] ],
+    [ "esp:GND.1", "bb1:18t.d", "black", [ "h0" ] ],
+    [ "ultrasonic1:VCC", "bb1:8t.a", "red", [ "v0" ] ],
+    [ "bb1:8t.c", "esp:3V3", "green", [ "v0" ] ],
+    [ "ultrasonic1:GND", "bb1:11t.c", "black", [ "v0" ] ],
+    [ "bb1:11t.d", "esp:GND.1", "green", [ "v0" ] ],
+    [ "ultrasonic2:GND", "bb1:12b.i", "black", [ "v0" ] ],
+    [ "bb1:12b.h", "esp:GND.1", "green", [ "v0" ] ],
+    [ "ultrasonic2:VCC", "bb1:16b.j", "red", [ "v0" ] ],
+    [ "bb1:16b.i", "esp:3V3", "green", [ "v0" ] ],
+    [ "pot1:VCC", "bb1:4b.i", "red", [ "v0" ] ],
+    [ "bb1:4b.f", "esp:3V3", "green", [ "v-76.8", "h384" ] ],
+    [ "pot1:GND", "bb1:6b.h", "black", [ "v0" ] ],
+    [ "bb1:6b.j", "esp:GND.1", "green", [ "v0" ] ],
+    [ "dht1:GND", "bb1:8b.j", "black", [ "v19.2", "h153.6" ] ],
+    [ "bb1:8b.i", "esp:GND.1", "green", [ "v0" ] ],
+    [ "dht1:VCC", "bb1:7b.g", "red", [ "v0" ] ],
+    [ "bb1:7b.h", "esp:3V3", "green", [ "v0" ] ],
+    [ "led1:A", "r1:1", "green", [ "v0" ] ],
+    [ "r1:2", "esp:25", "green", [ "h0" ] ],
+    [ "led1:C", "esp:GND.2", "green", [ "v0" ] ],
+    [ "led3:A", "r2:1", "green", [ "v0" ] ],
+    [ "r2:2", "esp:26", "green", [ "h0" ] ],
+    [ "led3:C", "esp:GND.2", "green", [ "v0" ] ],
+    [ "led2:A", "r3:1", "green", [ "v0" ] ],
+    [ "r3:2", "esp:27", "green", [ "h0" ] ],
+    [ "led2:C", "esp:GND.2", "green", [ "v0" ] ],
+    [ "r4:1", "ultrasonic1:ECHO", "green", [ "h0" ] ],
+    [ "bb1:10t.a", "r4:2", "green", [ "v-28.8", "h-124.8" ] ],
+    [ "bb1:13b.j", "r5:1", "green", [ "v0" ] ],
+    [ "r5:2", "ultrasonic2:ECHO", "green", [ "h0" ] ],
+    [ "pir1:VCC", "bb1:16t.a", "", [ "$bb" ] ],
+    [ "pir1:OUT", "bb1:17t.a", "", [ "$bb" ] ],
+    [ "pir1:GND", "bb1:18t.a", "", [ "$bb" ] ],
+    [ "r8:1", "esp:23", "green", [ "v0" ] ],
+    [ "r8:2", "esp:3V3", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

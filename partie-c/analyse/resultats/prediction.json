@@ -1,0 +1,142 @@
+{
+  "periode": {
+    "apprentissage": [
+      "2026-11-02",
+      "2026-11-28"
+    ],
+    "test": [
+      "2026-11-30",
+      "2026-12-05"
+    ],
+    "creneaux_apprentissage": 1040,
+    "creneaux_test": 260
+  },
+  "variables": [
+    "heure",
+    "jour",
+    "veille",
+    "semaine_derniere",
+    "moyenne_7j"
+  ],
+  "resultats": {
+    "Référence : semaine précédente": {
+      "MAE": 1.214,
+      "RMSE": 1.601,
+      "R2": 0.919,
+      "niveau_juste": 0.815,
+      "rappel_salle_pleine": 0.556
+    },
+    "Référence : moyenne par jour et heure": {
+      "MAE": 1.971,
+      "RMSE": 2.404,
+      "R2": 0.817,
+      "niveau_juste": 0.704,
+      "rappel_salle_pleine": 0.089
+    },
+    "Régression linéaire (Ridge)": {
+      "MAE": 1.032,
+      "RMSE": 1.307,
+      "R2": 0.946,
+      "niveau_juste": 0.827,
+      "rappel_salle_pleine": 0.578
+    },
+    "Random forest": {
+      "MAE": 1.054,
+      "RMSE": 1.361,
+      "R2": 0.941,
+      "niveau_juste": 0.792,
+      "rappel_salle_pleine": 0.311
+    },
+    "Gradient boosting": {
+      "MAE": 1.136,
+      "RMSE": 1.429,
+      "R2": 0.936,
+      "niveau_juste": 0.781,
+      "rappel_salle_pleine": 0.378
+    }
+  },
+  "meilleur": "Régression linéaire (Ridge)",
+  "prevision": {
+    "jour": "2026-12-07",
+    "jour_libelle": "lundi 7 décembre 2026",
+    "modele": "Régression linéaire (Ridge)",
+    "mae": 1.03,
+    "capacite": 20,
+    "heures": [
+      {
+        "heure": 8,
+        "compteur": 2.8,
+        "taux": 0.142,
+        "niveau": "calme"
+      },
+      {
+        "heure": 9,
+        "compteur": 9.6,
+        "taux": 0.482,
+        "niveau": "calme"
+      },
+      {
+        "heure": 10,
+        "compteur": 15.1,
+        "taux": 0.757,
+        "niveau": "chargée"
+      },
+      {
+        "heure": 11,
+        "compteur": 16.0,
+        "taux": 0.801,
+        "niveau": "chargée"
+      },
+      {
+        "heure": 12,
+        "compteur": 9.8,
+        "taux": 0.491,
+        "niveau": "calme"
+      },
+      {
+        "heure": 13,
+        "compteur": 11.0,
+        "taux": 0.548,
+        "niveau": "chargée"
+      },
+      {
+        "heure": 14,
+        "compteur": 16.8,
+        "taux": 0.838,
+        "niveau": "chargée"
+      },
+      {
+        "heure": 15,
+        "compteur": 18.4,
+        "taux": 0.918,
+        "niveau": "pleine"
+      },
+      {
+        "heure": 16,
+        "compteur": 17.2,
+        "taux": 0.858,
+        "niveau": "chargée"
+      },
+      {
+        "heure": 17,
+        "compteur": 13.4,
+        "taux": 0.67,
+        "niveau": "chargée"
+      },
+      {
+        "heure": 18,
+        "compteur": 8.4,
+        "taux": 0.419,
+        "niveau": "calme"
+      },
+      {
+        "heure": 19,
+        "compteur": 2.6,
+        "taux": 0.131,
+        "niveau": "calme"
+      }
+    ],
+    "conseil": "Créneaux les plus calmes : 8h, 18h, 19h. Salle probablement pleine vers 15h.",
+    "genere_le": "2026-12-06T22:55:09Z"
+  }
+}

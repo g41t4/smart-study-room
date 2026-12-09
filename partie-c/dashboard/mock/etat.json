@@ -1,0 +1,22 @@
+{
+  "etat": {
+    "ts": "2026-12-01T09:32:33Z",
+    "compteur": 8,
+    "capacite": 20,
+    "bruit_eleve": false,
+    "etat": "orange"
+  },
+  "derniere_mesure": {
+    "ts": "2026-12-01T09:32:33Z",
+    "entrees": 8,
+    "sorties": 0,
+    "pir": 1,
+    "bruit": 98,
+    "temp": 21.0,
+    "hum": 43.6,
+    "compteur": 8,
+    "etat": "orange",
+    "bruit_filtre": 260.3
+  },
+  "seuil_bruit": 500
+}

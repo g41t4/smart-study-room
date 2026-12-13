@@ -1,0 +1,21 @@
+{
+  "broker_hote": "broker.hivemq.com",
+  "broker_port": 1883,
+
+  "topics_mesures": ["xk92/salle/mesures"],
+  "topic_led": "xk92/salle/led",
+  "topic_etat": "xk92/salle/etat",
+
+  "capacite": 20,
+  "regle_couleur": "fiche",
+  "seuil_bruit": 500,
+  "filtre_bruit": "mediane",
+  "fenetre_bruit": 5,
+
+  "remise_zero_heure": 3,
+  "remise_zero_silence_minutes": 30,
+  "decalage_heure_locale": 1,
+
+  "chemin_base": "salle.db",
+  "api_port": 8000
+}

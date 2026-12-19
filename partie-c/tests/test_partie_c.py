@@ -24,6 +24,11 @@ sys.path.insert(0, str(RACINE))
 
 from commun.contrat import (CAPACITE, CalculateurEtat, etat_salle, topic_capteurs,  # noqa: E402
                             topic_etat, valider_etat, valider_mesure)
+from commun.contrat import (
+    topic_capteurs,
+    topic_etat,
+    topic_led
+)
 from simulateur.modele_salle import SCENARIOS, Salle  # noqa: E402
 from simulateur.moteur import Moteur  # noqa: E402
 

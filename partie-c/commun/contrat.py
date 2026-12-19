@@ -39,14 +39,18 @@ LIMITES = {
 }
 
 
+
 def topic_capteurs(groupe: str = GROUPE) -> str:
     return "xk92/salle/mesures"
 
+
 def topic_etat(groupe: str = GROUPE) -> str:
-    return "xk92/salle/led"
+    return "xk92/salle/etat"
+
 
 def topic_led(groupe: str = GROUPE) -> str:
     return "xk92/salle/led"
+
 
 def horodatage(instant: datetime | None = None) -> str:
     """Horodatage ISO 8601 en UTC, à la seconde : 2026-12-01T10:15:30Z."""

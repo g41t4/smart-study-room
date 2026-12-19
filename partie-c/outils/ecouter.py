@@ -57,7 +57,7 @@ def main(argv=None):
         if reason_code.is_failure:
             print(c(f"Connexion refusée : {reason_code}", ROUGE))
             return
-        client.subscribe(f"salle/{args.groupe}/#")
+        client.subscribe("xk92/salle/#")
         print(f"✓ Connecté à {args.broker}:{args.port}, écoute de salle/{args.groupe}/#  (Ctrl+C pour arrêter)")
 
     def on_message(client, userdata, msg):
@@ -95,6 +95,11 @@ def main(argv=None):
             print(f"{heure} {c('✓', VERT)} état{retenu} : {donnees['etat']} "
                   f"({donnees['compteur']}/{donnees['capacite']}, bruit élevé : "
                   f"{donnees['bruit_eleve']}){remarque}")
+    elif msg.topic == "xk92/salle/led":
+            if texte in ("VERTE", "ORANGE", "ROUGE"):
+                 print(f"{heure} ✓ Commande LED : {texte}")
+    else:
+        print(f"{heure} ✗ Commande LED invalide : {texte}")
         else:
             print(c(f"{heure} ? {msg.topic} {texte[:150]}", GRIS))
 

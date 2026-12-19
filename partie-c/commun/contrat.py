@@ -13,8 +13,8 @@ from collections import deque
 from datetime import datetime, timezone
 
 # --- Paramètres partagés (à figer ensemble en séance 0) ----------------------------
-GROUPE = "salle-xk92"   # préfixe unique du groupe : à remplacer par la valeur choisie
-BROKER = "localhost"    # "broker.hivemq.com" ou "test.mosquitto.org" en intégration
+GROUPE = "xk92"
+BROKER = "broker.hivemq.com"
 PORT = 1883
 CAPACITE = 20           # nombre de places de la salle
 SEUIL_BRUIT = 500       # amplitude max - min du KY-038 sur 100 ms (ADC 12 bits, 0-4095)
@@ -35,18 +35,21 @@ CHAMPS_REELS = ("temp", "hum")
 CHAMPS_MESURE = ("ts",) + CHAMPS_ENTIERS + CHAMPS_REELS
 LIMITES = {
     "entrees": (0, 10**7), "sorties": (0, 10**7), "pir": (0, 1), "bruit": (0, 4095),
-    "temp": (-20.0, 60.0), "hum": (0.0, 100.0),
+    "temp": (-40.0, 80.0), "hum": (0.0, 100.0),
 }
 
 
+
 def topic_capteurs(groupe: str = GROUPE) -> str:
-    """Topic sur lequel l'ESP32 (ou le simulateur) publie les mesures."""
-    return f"salle/{groupe}/capteurs"
+    return "xk92/salle/mesures"
 
 
 def topic_etat(groupe: str = GROUPE) -> str:
-    """Topic sur lequel le backend publie l'état calculé (retain activé)."""
-    return f"salle/{groupe}/etat"
+    return "xk92/salle/etat"
+
+
+def topic_led(groupe: str = GROUPE) -> str:
+    return "xk92/salle/led"
 
 
 def horodatage(instant: datetime | None = None) -> str:

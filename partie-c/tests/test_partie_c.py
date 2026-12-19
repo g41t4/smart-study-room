@@ -128,8 +128,8 @@ class TestContrat(unittest.TestCase):
             CalculateurEtat(filtre="autre")
 
     def test_topics(self):
-        self.assertEqual(topic_capteurs("abc"), "salle/abc/capteurs")
-        self.assertEqual(topic_etat("abc"), "salle/abc/etat")
+    self.assertEqual(topic_capteurs("xk92"), "xk92/salle/mesures")
+    self.assertEqual(topic_etat("xk92"), "xk92/salle/etat")
 
 
 class TestSimulateur(unittest.TestCase):

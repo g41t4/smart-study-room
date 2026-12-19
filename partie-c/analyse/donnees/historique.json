@@ -1,0 +1,12 @@
+{
+  "premier_jour": "2026-10-26",
+  "dernier_jour": "2026-12-06",
+  "semaines": 6,
+  "intervalle_s": 60.0,
+  "graine": 42,
+  "lignes": 66731,
+  "capacite": 20,
+  "seuil_bruit": 500,
+  "fenetre_bruit": 3,
+  "decalage_heure_locale": 1
+}

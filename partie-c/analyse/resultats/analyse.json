@@ -1,0 +1,120 @@
+{
+  "source": "C:\\Users\\saadt\\PycharmProjects\\TP_SmartRoom\\projet-salle-etude\\analyse\\donnees\\historique.csv",
+  "nb_mesures": 66731,
+  "periode": [
+    "2026-10-26",
+    "2026-12-07"
+  ],
+  "genere_le": "2026-12-06T23:10:00Z",
+  "journee_type": {
+    "jour": "2026-12-01",
+    "pic": 20
+  },
+  "occupation": {
+    "heure_pointe": 15,
+    "occupation_heure_pointe": 16.0,
+    "heure_creuse": 19,
+    "jour_le_plus_charge": "Mardi",
+    "jour_le_moins_charge": "Samedi",
+    "occupation_moyenne_ouverture": 10.13
+  },
+  "bruit": {
+    "correlation_pearson_bruit_occupation": 0.537,
+    "correlation_spearman_bruit_occupation": 0.848,
+    "bruit_par_personne": 15.1,
+    "bruit_salle_vide_mediane": 63.0
+  },
+  "temperature": {
+    "correlation_temp_occupation": 0.892,
+    "retard_thermique_min": 15,
+    "correlation_temp_max": 0.898,
+    "part_temps_hors_confort": 0.009
+  },
+  "etats": {
+    "part_vert": 0.019,
+    "part_orange": 0.921,
+    "part_rouge": 0.06,
+    "rouge_car_pleine": 0.361
+  },
+  "evolution": {
+    "occupation_premiere_semaine": 8.29,
+    "occupation_derniere_semaine": 11.96,
+    "part_temps_pleine_derniere_semaine": 0.034
+  },
+  "calibration_bruit": {
+    "heures_simulees_occupees": 35.9,
+    "au_seuil_du_contrat": [
+      {
+        "filtre": "moyenne",
+        "fenetre": 1,
+        "delai_s": 3,
+        "seuil": 500,
+        "fausses_alertes_par_heure": 44.08,
+        "taux_detection": 0.995
+      },
+      {
+        "filtre": "moyenne",
+        "fenetre": 3,
+        "delai_s": 9,
+        "seuil": 500,
+        "fausses_alertes_par_heure": 9.09,
+        "taux_detection": 0.999
+      },
+      {
+        "filtre": "moyenne",
+        "fenetre": 5,
+        "delai_s": 15,
+        "seuil": 500,
+        "fausses_alertes_par_heure": 2.54,
+        "taux_detection": 0.998
+      },
+      {
+        "filtre": "mediane",
+        "fenetre": 3,
+        "delai_s": 9,
+        "seuil": 500,
+        "fausses_alertes_par_heure": 4.01,
+        "taux_detection": 0.998
+      },
+      {
+        "filtre": "mediane",
+        "fenetre": 5,
+        "delai_s": 15,
+        "seuil": 500,
+        "fausses_alertes_par_heure": 0.75,
+        "taux_detection": 0.995
+      },
+      {
+        "filtre": "mediane",
+        "fenetre": 7,
+        "delai_s": 21,
+        "seuil": 500,
+        "fausses_alertes_par_heure": 0.14,
+        "taux_detection": 0.993
+      }
+    ],
+    "contrat_actuel": {
+      "filtre": "moyenne",
+      "fenetre": 3,
+      "delai_s": 9,
+      "seuil": 500,
+      "fausses_alertes_par_heure": 9.09,
+      "taux_detection": 0.999
+    },
+    "recommandation": {
+      "filtre": "mediane",
+      "fenetre": 5,
+      "delai_s": 15,
+      "seuil": 500,
+      "fausses_alertes_par_heure": 0.75,
+      "taux_detection": 0.995
+    }
+  },
+  "derive_comptage": {
+    "erreur_comptage": 0.02,
+    "jours": 5,
+    "ecart_max_sans_correction": 4,
+    "compteur_la_nuit_sans_correction": 4,
+    "ecart_max_avec_correction": 3
+  }
+}

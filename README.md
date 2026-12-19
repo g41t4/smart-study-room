@@ -6,7 +6,7 @@ Projet en 3 parties qui communiquent via MQTT :
 |--------|---------------|----------------------------------------------|---------------|
 | A      | `esp32/`      | Capteurs + LEDs (ESP32 simulé sur Wokwi)     | Terminée      |
 | B      | `backend/`    | Backend : reçoit les mesures, calcule l'état | À faire       |
-| C      | `dashboard/`  | Dashboard : affichage des données            | À faire       |
+| C      | `partie-c/`   | Dashboard, simulateur, analyse des données   | Terminée (intégration à valider) |
 
 > **Commencez par lire [`docs/contrat.md`](docs/contrat.md)** : c'est le document qui définit comment les 3 parties communiquent.
 
@@ -39,7 +39,7 @@ ESP32 ◄─écoute─── xk92/salle/led     ◄── Backend (B)
 | `esp32/README.md`       | Comment lancer la simulation Wokwi et tester avec MQTT Explorer                                  | Tous               |
 | `esp32/EXPLICATIONS.md` | Explication détaillée du code : câblage, comptage entrées/sorties, messages MQTT, limites connues | Tous (à lire)      |
 | `backend/`              | Vide pour l'instant (partie B)                                                                   | B                  |
-| `dashboard/`            | Vide pour l'instant (partie C)                                                                   | C                  |
+| `partie-c/`             | Partie C : dashboard web, simulateur de capteurs, outils de test, analyse et prédiction, rapport. Voir [`partie-c/README.md`](partie-c/README.md) (section 0 : écarts avec le contrat) | C |
 
 ## Ce qu'il faut savoir pour développer B et C
 

@@ -1,0 +1,27 @@
+{
+  "nb_mesures": 61,
+  "depuis": "2026-12-01T09:30:00Z",
+  "jusqua": "2026-12-01T09:32:33Z",
+  "capacite": 20,
+  "compteur_moyen": 4.25,
+  "taux_occupation_moyen": 0.212,
+  "pic_occupation": {
+    "compteur": 8,
+    "ts": "2026-12-01T09:31:55Z"
+  },
+  "bruit_moyen": 123.0,
+  "bruit_max": 511,
+  "temp_moyenne": 21.03,
+  "hum_moyenne": 43.9,
+  "duree_etats_s": {
+    "vert": 45,
+    "orange": 108,
+    "rouge": 0
+  },
+  "part_etats": {
+    "vert": 0.294,
+    "orange": 0.706,
+    "rouge": 0.0
+  },
+  "mesures_invalides": 0
+}

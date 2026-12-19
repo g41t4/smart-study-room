@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Fichiers produits à la demande (régénérables)
+enregistrements/
+analyse/donnees/historique.csv
+analyse/resultats/modele_affluence.joblib
+
+# Éditeurs et système
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+.DS_Store
+
+# Rapport : fichiers Word temporaires
+~$*.docx

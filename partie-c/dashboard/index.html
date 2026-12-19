@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salle d'étude intelligente · Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="titre">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div>
+        <h1>Salle d'étude intelligente</h1>
+        <p id="sous-titre">Chargement…</p>
+      </div>
+    </div>
+    <div class="connexion">
+      <span id="badge" class="badge">Connexion…</span>
+      <span id="maj" class="discret"></span>
+      <button id="btn-reglages" class="bouton-icone" type="button" title="Réglages" aria-label="Réglages">⚙</button>
+    </div>
+  </header>
+
+  <div id="bandeau" class="bandeau" role="status" hidden>
+    <span id="bandeau-texte"></span>
+    <button id="bandeau-action" type="button" class="bouton petit" hidden></button>
+  </div>
+
+  <main id="contenu">
+    <section class="carte carte-etat" aria-live="polite">
+      <div id="indicateur" class="indicateur attente">
+        <span id="indicateur-texte">…</span>
+      </div>
+      <div class="etat-texte">
+        <p class="surtitre">État actuel de la salle</p>
+        <h2 id="etat-titre">En attente des données…</h2>
+        <p id="etat-raison"></p>
+        <p id="etat-depuis" class="discret"></p>
+        <div class="leds" role="img" aria-label="LED de la salle">
+          <span class="led rouge" id="led-rouge" title="LED rouge : bruyante ou pleine"></span>
+          <span class="led orange" id="led-orange" title="LED orange : occupée mais calme"></span>
+          <span class="led vert" id="led-vert" title="LED verte : libre et calme"></span>
+          <span class="discret">mêmes couleurs que les LED de l'ESP32</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpis">
+      <article class="carte kpi">
+        <h3>Occupation</h3>
+        <p class="valeur"><span id="v-compteur">–</span><small> / <span id="v-capacite">–</span></small></p>
+        <div class="jauge"><div id="j-occupation"></div></div>
+        <p class="detail" id="d-occupation"></p>
+      </article>
+      <article class="carte kpi">
+        <h3>Bruit</h3>
+        <p class="valeur"><span id="v-bruit">–</span><small id="u-bruit"></small></p>
+        <div class="jauge seuil"><div id="j-bruit"></div><span class="repere" title="seuil"></span></div>
+        <p class="detail" id="d-bruit"></p>
+      </article>
+      <article class="carte kpi">
+        <h3>Température</h3>
+        <p class="valeur"><span id="v-temp">–</span><small> °C</small> <span id="t-temp" class="tendance"></span></p>
+        <p class="detail"><span id="c-temp" class="puce"></span></p>
+      </article>
+      <article class="carte kpi">
+        <h3>Humidité</h3>
+        <p class="valeur"><span id="v-hum">–</span><small> %</small> <span id="t-hum" class="tendance"></span></p>
+        <p class="detail"><span id="c-hum" class="puce"></span></p>
+      </article>
+      <article class="carte kpi">
+        <h3>Mouvement (PIR)</h3>
+        <p class="valeur petite" id="v-pir">–</p>
+        <p class="detail" id="d-pir"></p>
+        <p class="detail alerte" id="a-pir" hidden></p>
+      </article>
+    </section>
+
+    <section class="graphiques">
+      <article class="carte graphique">
+        <h3>Occupation <small class="discret">couleur = état de la salle</small></h3>
+        <div class="zone"><canvas id="g-occupation" aria-label="Évolution de l'occupation"></canvas></div>
+      </article>
+      <article class="carte graphique">
+        <h3>Bruit <small class="discret">brut, filtré et seuil</small></h3>
+        <div class="zone"><canvas id="g-bruit" aria-label="Évolution du bruit"></canvas></div>
+      </article>
+      <article class="carte graphique">
+        <h3>Température et humidité</h3>
+        <div class="zone"><canvas id="g-climat" aria-label="Évolution de la température et de l'humidité"></canvas></div>
+      </article>
+    </section>
+
+    <section class="bas">
+      <article class="carte">
+        <h3>Derniers événements</h3>
+        <table class="evenements">
+          <thead><tr><th>Heure</th><th>Événement</th><th>Détail</th></tr></thead>
+          <tbody id="evenements"><tr><td colspan="3" class="discret">Aucun événement pour l'instant</td></tr></tbody>
+        </table>
+      </article>
+      <article class="carte">
+        <h3>Statistiques <small class="discret" id="stats-periode"></small></h3>
+        <div class="stats" id="stats"></div>
+        <div class="repartition" id="repartition" aria-label="Part du temps dans chaque état"></div>
+        <p class="legende" id="repartition-legende"></p>
+      </article>
+      <article class="carte" id="carte-prevision" hidden>
+        <h3>Prévision d'affluence <small class="discret" id="prevision-jour"></small></h3>
+        <div class="zone petite"><canvas id="g-prevision" aria-label="Occupation prévue heure par heure"></canvas></div>
+        <p class="detail" id="prevision-conseil"></p>
+        <p class="discret" id="prevision-modele"></p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Projet « Salle d'étude intelligente » · Partie C : dashboard et données ·
+    <span id="pied-source"></span>
+  </footer>
+
+  <dialog id="reglages">
+    <form method="dialog" id="form-reglages">
+      <h2>Réglages</h2>
+      <label>Source des données
+        <select id="r-mode">
+          <option value="api">API du backend (partie B)</option>
+          <option value="demo">Démo : scénario simulé enregistré</option>
+        </select>
+      </label>
+      <label>Adresse de l'API
+        <input id="r-api" type="url" placeholder="http://localhost:8000" spellcheck="false">
+      </label>
+      <label>Rafraîchissement
+        <select id="r-rafraichissement">
+          <option value="2">toutes les 2 s</option>
+          <option value="3">toutes les 3 s</option>
+          <option value="5">toutes les 5 s</option>
+        </select>
+      </label>
+      <p class="discret">Les réglages sont mémorisés dans ce navigateur. Les paramètres de l'URL
+        (<code>?api=…&amp;mode=…</code>) restent prioritaires.</p>
+      <div class="actions">
+        <button type="button" id="r-defaut" class="bouton secondaire">Valeurs par défaut</button>
+        <button value="annuler" class="bouton secondaire">Annuler</button>
+        <button value="ok" id="r-ok" class="bouton">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>window.Chart || document.write('<script src="vendor/chart.umd.min.js"><\/script>');</script>
+  <script src="mock/demo.js"></script>
+  <script src="data/prediction.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

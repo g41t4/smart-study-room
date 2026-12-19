@@ -1,66 +1,95 @@
 # Salle d'étude intelligente
 
-Projet en 3 parties qui communiquent via MQTT :
+Projet IoT de suivi d'une salle d'étude. Le dépôt regroupe trois composants réalisés : une simulation de capteurs ESP32, un backend MQTT avec API et stockage, ainsi qu'un simulateur, un dashboard et des outils d'analyse.
 
-| Partie | Dossier       | Rôle                                         | Statut        |
-|--------|---------------|----------------------------------------------|---------------|
-| A      | `esp32/`      | Capteurs + LEDs (ESP32 simulé sur Wokwi)     | Terminée      |
-| B      | `backend/`    | Backend : reçoit les mesures, calcule l'état | À faire       |
-| C      | `partie-c/`   | Dashboard, simulateur, analyse des données   | Terminée (intégration à valider) |
+## Fonctionnalités réalisées
 
-> **Commencez par lire [`docs/contrat.md`](docs/contrat.md)** : c'est le document qui définit comment les 3 parties communiquent.
+- **ESP32 (`esp32/`)** : simulation Wokwi avec deux capteurs HC-SR04 pour compter les entrées et sorties, un capteur PIR, un potentiomètre simulant le bruit et un DHT22. Les mesures sont publiées en MQTT et les commandes reçues pilotent les LEDs.
+- **Backend (`backend/`)** : réception et validation des mesures MQTT, calcul de l'état de la salle, stockage SQLite, publication de l'état des LEDs et API REST FastAPI.
+- **Partie données et dashboard (`partie-c/`)** : simulateur de capteurs, dashboard web, outils de test MQTT et API, analyse de données et prédiction d'affluence.
 
-## Ce qui a été fait (partie A)
+## Architecture et messages
 
-Une simulation Wokwi d'un ESP32 qui :
-
-1. **Compte les personnes** qui entrent et sortent de la salle avec 2 capteurs de distance HC-SR04 (une personne est détectée à moins de 50 cm ; les deux capteurs doivent déclencher à moins de 2 s d'intervalle pour valider un passage).
-2. **Détecte la présence** avec un capteur PIR.
-3. **Mesure le bruit** (un potentiomètre simule le capteur KY-038, absent de Wokwi), la **température** et l'**humidité** (DHT22).
-4. **Publie toutes les 3 secondes** un message JSON sur le broker MQTT public.
-5. **Écoute un topic** pour allumer la LED rouge, orange ou verte selon ce que le backend lui envoie.
-
-## Schéma de fonctionnement
-
-```
-ESP32 ──publie──► xk92/salle/mesures ──► Backend (B) / Dashboard (C)
-ESP32 ◄─écoute─── xk92/salle/led     ◄── Backend (B)
-        (broker.hivemq.com:1883)
+```text
+ESP32 ou simulateur ── MQTT ──► Backend ──► SQLite
+                                      │
+                                      ├──► API REST ──► Dashboard
+                                      └──► MQTT ──► LEDs ESP32
 ```
 
-## Contenu du dépôt
+Le contrat MQTT commun est décrit dans [`docs/contrat.md`](docs/contrat.md). Le broker utilisé par défaut est `broker.hivemq.com:1883` :
 
-| Fichier / dossier       | Contenu                                                                                          | Pour qui           |
-|-------------------------|--------------------------------------------------------------------------------------------------|--------------------|
-| `docs/contrat.md`       | **Le contrat MQTT** : broker, topics, format JSON, description des champs, seuils, calcul de l'occupation et règle des LEDs | B et C (essentiel) |
-| `esp32/sketch.ino`      | Code Arduino de l'ESP32 (lecture des capteurs, WiFi, MQTT, LEDs)                                 | A                  |
-| `esp32/diagram.json`    | Schéma du circuit Wokwi (composants et câblage)                                                  | A                  |
-| `esp32/libraries.txt`   | Bibliothèques Arduino nécessaires : PubSubClient, DHT sensor library, Adafruit Unified Sensor, ArduinoJson | A       |
-| `esp32/README.md`       | Comment lancer la simulation Wokwi et tester avec MQTT Explorer                                  | Tous               |
-| `esp32/EXPLICATIONS.md` | Explication détaillée du code : câblage, comptage entrées/sorties, messages MQTT, limites connues | Tous (à lire)      |
-| `backend/`              | Vide pour l'instant (partie B)                                                                   | B                  |
-| `partie-c/`             | Partie C : dashboard web, simulateur de capteurs, outils de test, analyse et prédiction, rapport. Voir [`partie-c/README.md`](partie-c/README.md) (section 0 : écarts avec le contrat) | C |
+- Mesures : `xk92/salle/mesures`, au format JSON (`ts`, `entrees`, `sorties`, `pir`, `bruit`, `temp`, `hum`), toutes les 3 secondes.
+- Commande LED : `xk92/salle/led`, avec le texte `VERTE`, `ORANGE` ou `ROUGE`.
+- État détaillé du backend : `xk92/salle/etat`.
 
-## Ce qu'il faut savoir pour développer B et C
+## Démarrer le backend
 
-- **Broker** : `broker.hivemq.com`, port `1883`, sans authentification (broker public : tout le monde peut lire vos messages).
-- **Préfixe** : tous les topics commencent par `xk92`.
-- **À écouter** : `xk92/salle/mesures` (JSON, 1 message / 3 s) avec les champs `ts`, `entrees`, `sorties`, `pir`, `bruit`, `temp`, `hum`.
-- **À publier** : `xk92/salle/led` avec le texte brut `VERTE`, `ORANGE` ou `ROUGE` (de préférence avec le flag `retained`).
-- **Calculs** : `occupation = entrees - sorties` ; `VERTE` si occupation < 80 % de la capacité, `ORANGE` entre 80 % et 100 %, `ROUGE` à partir de 100 %. La capacité maximale est à définir ensemble.
+Prérequis : Python 3.10 ou plus récent.
 
-## Tester rapidement
+```bash
+cd backend
+python -m venv .venv
+```
 
-1. Installer [MQTT Explorer](https://mqtt-explorer.com/).
-2. Se connecter à `broker.hivemq.com:1883`, s'abonner à `xk92/#`.
-3. Lancer la simulation Wokwi (voir `esp32/README.md`) : les messages arrivent toutes les 3 secondes.
-4. Publier `ROUGE`, `ORANGE` ou `VERTE` sur `xk92/salle/led` pour tester les LEDs.
+Activez l'environnement virtuel, puis installez les dépendances et lancez le service :
 
-## Points à valider ensemble avant de coder
+```bash
+# Linux / macOS
+source .venv/bin/activate
+pip install -r requirements.txt
+python main.py
+```
 
-- Le préfixe `xk92` et le format JSON vous conviennent-ils ? Faut-il d'autres champs (`capacite_max`, `occupation`, `etat_led`) ?
-- La fréquence de 3 s est-elle adaptée ?
-- Faut-il un message `HELLO` publié au démarrage de l'ESP32 ?
-- Faut-il un message immédiat à chaque entrée/sortie, en plus du message périodique ?
+```powershell
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python main.py
+```
 
-Tout changement du contrat doit être fait **avant** que B et C ne codent, puis reporté dans `docs/contrat.md`.
+L'API est disponible sur <http://localhost:8000> et sa documentation interactive sur <http://localhost:8000/docs>. Les mesures et états sont enregistrés dans `backend/salle.db`.
+
+## Simuler et tester
+
+### Simuler l'ESP32
+
+Ouvrez le [projet Wokwi](https://wokwi.com/projects/482204162585879553) correspondant à `esp32/`. Les messages MQTT apparaissent sur le broker configuré dans [`docs/contrat.md`](docs/contrat.md). Pour les observer, connectez MQTT Explorer à `broker.hivemq.com:1883` et abonnez-vous à `xk92/#`.
+
+### Tester le backend avec des mesures simulées
+
+Avec le backend lancé, ouvrez un second terminal dans `backend/` et exécutez :
+
+```bash
+python outils/envoyer_scenario.py tous
+```
+
+Pour lancer les tests du backend sans broker MQTT :
+
+```bash
+python -m unittest discover tests -v
+```
+
+### Lancer la démonstration de la partie C
+
+Pour afficher le dashboard en mode démonstration sans serveur, ouvrez [`partie-c/dashboard/index.html`](partie-c/dashboard/index.html) dans un navigateur.
+
+Pour utiliser l'API factice de la partie C, installez ses dépendances et lancez-la depuis `partie-c/` :
+
+```bash
+cd partie-c
+python -m pip install -r requirements.txt
+python outils/api_factice.py
+```
+
+Ouvrez ensuite <http://localhost:8000/dashboard/>. Pour démarrer également le simulateur et les tests MQTT, consultez [`partie-c/README.md`](partie-c/README.md), qui décrit les commandes de démonstration et les options disponibles.
+
+Pour connecter le dashboard au backend réel, lancez le backend puis définissez son URL dans `partie-c/dashboard/config.js` ou dans l'adresse du dashboard, par exemple `index.html?mode=api&api=http://localhost:8000`.
+
+## Tests et documentation
+
+- Backend : `python -m unittest discover tests -v` depuis `backend/`.
+- Partie C : `python -m unittest discover -s tests -v` depuis `partie-c/`.
+- Détails du backend et de son API : [`backend/README.md`](backend/README.md).
+- Simulateur, dashboard, analyse et scénarios de démonstration : [`partie-c/README.md`](partie-c/README.md).
+- Format des messages MQTT : [`docs/contrat.md`](docs/contrat.md).

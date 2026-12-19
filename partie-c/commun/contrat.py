@@ -35,7 +35,7 @@ CHAMPS_REELS = ("temp", "hum")
 CHAMPS_MESURE = ("ts",) + CHAMPS_ENTIERS + CHAMPS_REELS
 LIMITES = {
     "entrees": (0, 10**7), "sorties": (0, 10**7), "pir": (0, 1), "bruit": (0, 4095),
-    "temp": (-20.0, 60.0), "hum": (0.0, 100.0),
+    "temp": (-40.0, 80.0), "hum": (0.0, 100.0),
 }
 
 
@@ -45,7 +45,8 @@ def topic_capteurs(groupe: str = GROUPE) -> str:
 def topic_etat(groupe: str = GROUPE) -> str:
     return "xk92/salle/led"
 
-
+def topic_led(groupe: str = GROUPE) -> str:
+    return "xk92/salle/led"
 
 def horodatage(instant: datetime | None = None) -> str:
     """Horodatage ISO 8601 en UTC, à la seconde : 2026-12-01T10:15:30Z."""
